@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Progress</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Progress</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Course Name</th>
+                <th>Completion (%)</th>
+            </tr>
+        </thead>
+        <tbody id="progress-table-body">
+            <!-- Rows will be dynamically added here -->
+        </tbody>
+    </table>
+
+    <script>
+        async function fetchProgress() {
+            const response = await fetch('http://localhost:3000/progress');
+            if (response.ok) {
+                const progressData = await response.json();
+                const tableBody = document.getElementById('progress-table-body');
+                tableBody.innerHTML = '';
+
+                progressData.forEach(progress => {
+                    const row = document.createElement('tr');
+
+                    const nameCell = document.createElement('td');
+                    nameCell.textContent = progress.student_name;
+                    row.appendChild(nameCell);
+
+                    const courseCell = document.createElement('td');
+                    courseCell.textContent = progress.course_name;
+                    row.appendChild(courseCell);
+
+                    const completionCell = document.createElement('td');
+                    completionCell.textContent = `${progress.completion}%`;
+                    row.appendChild(completionCell);
+
+                    tableBody.appendChild(row);
+                });
+            } else {
+                alert('Failed to fetch progress data.');
+            }
+        }
+
+        // Fetch progress data on page load
+        fetchProgress();
+    </script>
+</body>
+</html>
